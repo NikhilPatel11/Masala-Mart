@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private customer profile storing contact info, default delivery address, and optional FCM push notification token.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "defaultAddress": { "type": "string", "maxLength": 400 },
+        "defaultCity": { "type": "string", "maxLength": 100 },
+        "defaultPincode": { "type": "string", "maxLength": 16 },
+        "defaultLat": { "type": "number" },
+        "defaultLng": { "type": "number" },
+        "fcmToken": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "phone", "defaultAddress", "defaultCity", "defaultPincode", "createdAt", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "Admin Role",
+      "description": "Marks a Firebase Auth UID as a MasalaMart business owner administrator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "createdAt"]
+    },
+    "DeliveryStaff": {
+      "title": "Delivery Staff",
+      "description": "Registered delivery personnel who can view and fulfill assigned orders.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "email": { "type": "string", "maxLength": 200 },
+        "vehicle": { "type": "string", "maxLength": 80 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "phone", "active", "createdAt"]
+    },
+    "Product": {
+      "title": "Spice Product",
+      "description": "Indian masala or spice listing with multiple weight variants, pricing, stock, and merchandising flags.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "category": { "type": "string", "enum": ["Ground Spices", "Whole Spices", "Blended Masalas", "Masala Combos"] },
+        "origin": { "type": "string", "maxLength": 100 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "visualType": { "type": "string", "enum": ["photo", "botanical_mustard", "botanical_pepper", "botanical_cinnamon", "botanical_cloves", "botanical_cardamom", "botanical_kitchen_king", "botanical_cumin"] },
+        "accentColor": { "type": "string", "maxLength": 24 },
+        "variants": { "type": "array", "description": "Up to 6 weight options with price and discountPrice." },
+        "stock": { "type": "number" },
+        "inStock": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isSpecialOffer": { "type": "boolean" },
+        "isRecentlyAdded": { "type": "boolean" },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "subtitle", "description", "category", "origin", "imageUrl", "visualType", "accentColor", "variants", "stock", "inStock", "isBestSeller", "isFeatured", "isSpecialOffer", "isRecentlyAdded", "ratingAvg", "reviewCount", "createdAt", "updatedAt"]
+    },
+    "ProductReview": {
+      "title": "Product Review",
+      "description": "Verified customer rating and review for a spice product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "userName", "rating", "comment", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Discount Coupon",
+      "description": "Promotional coupon code applicable during checkout.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Z0-9]+$" },
+        "type": { "type": "string", "enum": ["percent", "flat"] },
+        "value": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "maxDiscount": { "type": "number" },
+        "description": { "type": "string", "maxLength": 200 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["code", "type", "value", "minOrder", "maxDiscount", "description", "active"]
+    },
+    "Order": {
+      "title": "Customer Order",
+      "description": "Complete order record containing customer delivery location, line items, pricing totals, payment mode, status timeline, and delivery assignment.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "deliveryAddress": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "deliveryLandmark": { "type": "string", "maxLength": 200 },
+        "deliveryCity": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "deliveryPincode": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "deliveryLat": { "type": "number" },
+        "deliveryLng": { "type": "number" },
+        "items": { "type": "array", "description": "Bounded list (1 to 25) of ordered masala items." },
+        "subtotal": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 32 },
+        "discountAmount": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "ONLINE"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PENDING_VERIFICATION", "PAID", "REFUNDED"] },
+        "paymentRef": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["placed", "confirmed", "processing", "ready", "out_for_delivery", "delivered", "cancelled"] },
+        "deliveryStaffId": { "type": "string", "maxLength": 128 },
+        "deliveryStaffName": { "type": "string", "maxLength": 120 },
+        "deliveryStaffPhone": { "type": "string", "maxLength": 24 },
+        "deliveryNotes": { "type": "string", "maxLength": 400 },
+        "rejectionReason": { "type": "string", "maxLength": 300 },
+        "deliveredAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "customerName", "customerEmail", "customerPhone", "deliveryAddress", "deliveryLandmark", "deliveryCity", "deliveryPincode", "deliveryLat", "deliveryLng", "items", "subtotal", "couponCode", "discountAmount", "deliveryCharge", "totalAmount", "paymentMethod", "paymentStatus", "paymentRef", "status", "deliveryStaffId", "deliveryStaffName", "deliveryStaffPhone", "deliveryNotes", "rejectionReason", "deliveredAt", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Order Notification",
+      "description": "Real-time notification record for owner new-order alerts, customer confirmations, and delivery status updates.",
+      "type": "object",
+      "properties": {
+        "targetRole": { "type": "string", "enum": ["admin", "customer", "delivery"] },
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetRole", "recipientUid", "senderUid", "orderId", "orderNumber", "title", "body", "read", "createdAt"]
+    },
+    "StoreSettings": {
+      "title": "Store Settings",
+      "description": "Public MasalaMart storefront configuration including delivery charges, free delivery threshold, store hub coordinates, and support contact.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 120 },
+        "storeAddress": { "type": "string", "maxLength": 300 },
+        "storePhone": { "type": "string", "maxLength": 24 },
+        "storeLat": { "type": "number" },
+        "storeLng": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "estimatedMinutes": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["storeName", "storeAddress", "storePhone", "storeLat", "storeLng", "deliveryFee", "freeDeliveryThreshold", "estimatedMinutes"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Authoritative list of administrator UIDs."
+    },
+    "/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/DeliveryStaff" },
+      "description": "Delivery staff directory managed by business owners."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile and saved delivery coordinates."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public catalog of Indian spices and masala combos."
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Customer reviews and star ratings per product."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Public promotional discount coupons."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders, pricing breakdown, delivery assignment, and tracking status."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Real-time notifications for owner, delivery staff, and customers."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Store hub configuration and delivery fee thresholds."
+    }
+  }
+}

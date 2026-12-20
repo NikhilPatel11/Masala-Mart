@@ -1,0 +1,32 @@
+{
+  "id": "/admin",
+  "name": "MasalaMart Owner App",
+  "short_name": "MM Owner",
+  "description": "Dedicated operations app for MasalaMart owners and admins to manage live orders, customers, inventory, and deliveries.",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "background_color": "#0F301E",
+  "theme_color": "#0F301E",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/admin-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/admin-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/admin-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

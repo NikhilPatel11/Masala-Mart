@@ -1,0 +1,6 @@
+{
+  "name": "MasalaMart",
+  "description": "Fresh Indian spices and masalas e-commerce storefront with real-time order tracking, Google Maps delivery selection, owner admin dashboard, and delivery management.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
